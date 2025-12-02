@@ -211,4 +211,4 @@ def update_dashboard(active_cell, rows):
     return fig_emo, fig_sent, comment_text, intension_content, decision_content
 
 if __name__ == "__main__":
-    app.run_server(host="0.0.0.0", port=8050, debug=False)
+    app.run(host="0.0.0.0", port=8050, debug=False)
