@@ -1,0 +1,199 @@
+/* BASE */
+html,
+body {
+    height: 100%;
+    margin: 0 20px;
+    background-color: #192444;
+    color: #ffffff;
+    font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* GRID */
+.grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas:
+        "header header header"
+        "table emo sent"
+        "table comment comment"
+        "table intension decision";
+    gap: 22px;
+    align-items: stretch;
+    grid-auto-rows: minmax(0, auto);
+}
+
+/* CARD base */
+.card {
+    background-color: #111827;
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    color: #ffffff;
+    position: relative;
+    /* Para posicionamiento absoluto interno si fuera necesario */
+}
+
+/* AREAS */
+.header {
+    grid-area: header;
+}
+
+.card--table {
+    grid-area: table;
+}
+
+.card--emo {
+    grid-area: emo;
+}
+
+.card--sent {
+    grid-area: sent;
+}
+
+.card--comment {
+    grid-area: comment;
+}
+
+.card--intension {
+    grid-area: intension;
+}
+
+.card--decision {
+    grid-area: decision;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 65%;
+}
+
+.header H1 {
+    font-size: 2rem;
+}
+
+.card__title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 12px;
+    /* Un poco más de espacio */
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+}
+
+/* CONTENEDORES DE GRÁFICOS */
+.graph-container {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* TABLA DASH AJUSTES */
+.card--table .dash-spreadsheet-container {
+    height: 100% !important;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card--table .dash-spreadsheet {
+    height: 100%;
+}
+
+/* COMENTARIOS */
+.comment-box {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #e5e7eb;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #3b82f6;
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* MINI TABLA INTENSION */
+.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.mini-table th {
+    text-align: left;
+    color: #9ca3af;
+    font-size: 0.8rem;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mini-table td {
+    padding-top: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+#table {
+    height: 80%;
+}
+
+/* DECISION */
+.decision-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%);
+    border-radius: 8px;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.decision-label {
+    font-size: 0.9rem;
+    color: #a7f3d0;
+    margin-bottom: 5px;
+}
+
+.decision-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "table"
+            "emo"
+            "sent"
+            "comment"
+            "intension"
+            "decision";
+    }
+}
